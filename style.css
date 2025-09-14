@@ -1,0 +1,220 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fafafa;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+.menu-section {
+  flex: 2;
+  padding: 20px;
+  background: #fff;
+  border-right: 1px solid #ddd;
+  overflow-y: auto;
+}
+
+.menu-section header {
+  margin-bottom: 20px;
+}
+
+.menu-section input {
+  padding: 8px;
+  width: 100%;
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.categories {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.categories button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #eee;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.categories button.active {
+  background: #ff4b4b;
+  color: #fff;
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+.item {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  background: #fdfdfd;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+.item:hover {
+  transform: translateY(-5px);
+}
+
+.item img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.item h4 {
+  margin: 5px 0;
+  font-size: 1em;
+}
+
+.item p {
+  margin: 0;
+  color: #ff4b4b;
+  font-weight: bold;
+}
+
+.order-section {
+  flex: 1;
+  padding: 20px;
+  background: #fdfdfd;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.customer-info {
+  margin-bottom: 20px;
+}
+
+.customer-info .options {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.customer-info .options button {
+  padding: 5px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #eee;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.customer-info .options button.active {
+  background: #ff4b4b;
+  color: #fff;
+}
+
+.order-items {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 20px;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0;
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.order-item img {
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  object-fit: cover;
+  margin-right: 10px;
+}
+
+.order-details {
+  display: flex;
+  align-items: center;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.qty-controls button {
+  width: 25px;
+  height: 25px;
+  border: none;
+  background: #ff4b4b;
+  color: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.bill-section {
+  border-top: 1px solid #ddd;
+  padding-top: 15px;
+}
+
+.bill-section p {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 0;
+}
+
+.bill-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.bill-buttons button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.bill-buttons .cancel {
+  background: #ddd;
+}
+
+.bill-buttons .cancel:hover {
+  background: #ccc;
+}
+
+.bill-buttons .complete {
+  background: #ff4b4b;
+  color: #fff;
+}
+
+.bill-buttons .complete:hover {
+  background: #e04141;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+  }
+}

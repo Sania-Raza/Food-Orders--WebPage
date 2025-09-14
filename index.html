@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant POS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="menu-section">
+      <header>
+        <h2>Let's do your best today</h2>
+        <p id="current-date"></p>
+        <input type="text" id="searchInput" placeholder="Search your item category..." onkeyup="searchItems()">
+      </header>
+
+      <div class="categories">
+        <button class="active" onclick="filterItems('Main Course', this)">Main Course</button>
+        <button onclick="filterItems('Rice Bowl', this)">Rice Bowl</button>
+        <button onclick="filterItems('Fast Food', this)">Fast food</button>
+        <button onclick="filterItems('Healthy Food', this)">Healthy food</button>
+      </div>
+
+      <div class="items-grid" id="itemsGrid">
+        <div class="item" data-category="Healthy Food" onclick="addToCart('Healthy Salad', 12, 'images/img1.jpg')">
+          <img src="images/img1.jpg" alt="Healthy Salad">
+          <h4>Healthy Salad</h4>
+          <p>$12.00</p>
+        </div>
+        <div class="item" data-category="Main Course" onclick="addToCart('Smokey Beef', 12, 'images/img2.jpg')">
+          <img src="images/img2.jpg" alt="Smokey Beef">
+          <h4>Smokey Beef</h4>
+          <p>$12.00</p>
+        </div>
+        <div class="item" data-category="Rice Bowl" onclick="addToCart('Sushi Bowl', 15, 'images/img3.jpg')">
+          <img src="images/img3.jpg" alt="Sushi Bowl">
+          <h4>Sushi Bowl</h4>
+          <p>$15.00</p>
+        </div>
+        <div class="item" data-category="Healthy Food" onclick="addToCart('Tropical Smoothies', 7, 'images/img4.jpg')">
+          <img src="images/img4.jpg" alt="Smoothies">
+          <h4>Tropical Smoothies</h4>
+          <p>$7.00</p>
+        </div>
+        <div class="item" data-category="Fast Food" onclick="addToCart('Chicken Burger', 10, 'images/img5.jpg')">
+          <img src="images/img5.jpg" alt="Chicken Burger">
+          <h4>Chicken Burger</h4>
+          <p>$10.00</p>
+        </div>
+        <div class="item" data-category="Fast Food" onclick="addToCart('Pepperoni Pizza', 16, 'images/img6.jpg')">
+          <img src="images/img6.jpg" alt="Pepperoni Pizza">
+          <h4>Pepperoni Pizza</h4>
+          <p>$16.00</p>
+        </div>
+        <div class="item" data-category="Fast Food" onclick="addToCart('French Fries', 5, 'images/img7.jpg')">
+          <img src="images/img7.jpg" alt="French Fries">
+          <h4>French Fries</h4>
+          <p>$5.00</p>
+        </div>
+        <div class="item" data-category="Rice Bowl" onclick="addToCart('Tacos', 9, 'images/img8.jpg')">
+          <img src="images/img8.jpg" alt="Tacos">
+          <h4>Tacos</h4>
+          <p>$9.00</p>
+        </div>
+        <div class="item" data-category="Healthy Food" onclick="addToCart('Fresh Orange Juice', 6, 'images/img9.jpg')">
+          <img src="images/img9.jpg" alt="Fresh Orange Juice">
+          <h4>Fresh Orange Juice</h4>
+          <p>$6.00</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-section">
+      <div class="customer-info">
+        <h3>Customer: <span id="customerName"></span></h3>
+        <div class="options">
+          <button class="active" onclick="selectOption('Dine in', this)">Dine in</button>
+          <button onclick="selectOption('Delivery', this)">Delivery</button>
+          <button onclick="selectOption('Take away', this)">Take away</button>
+        </div>
+        <p>Order #12315</p>
+      </div>
+
+      <div id="nameInput" style="display:block; margin-bottom: 20px;">
+        <input type="text" id="nameInputField" placeholder="Enter your name..." style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;">
+        <button onclick="updateName()" style="margin-top: 10px; width: 100%; padding: 8px; background: #ff4b4b; color: #fff; border: none; border-radius: 6px; cursor: pointer;">Save Name</button>
+      </div>
+
+      <div id="locationInput" style="display:none; margin-bottom: 20px;">
+        <input type="text" placeholder="Enter your delivery location..." style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;">
+      </div>
+
+      <div class="order-items" id="orderList">
+      </div>
+      
+      <div id="orderMessage" style="text-align: center; margin-bottom: 15px; color: green; display: none;"></div>
+
+      <div class="bill-section">
+        <p><strong>Subtotal:</strong> $<span id="subtotal">0.00</span></p>
+        <p><strong>Tax (5%):</strong> $<span id="tax">0.00</span></p>
+        <p><strong>Total:</strong> $<span id="total">0.00</span></p>
+        <div class="bill-buttons">
+          <button class="cancel" onclick="clearOrder()">Cancel</button>
+          <button class="complete" onclick="completeOrder()">Complete Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
